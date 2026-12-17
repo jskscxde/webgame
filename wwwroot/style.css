@@ -1,0 +1,112 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #fff7e6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  user-select: none;
+}
+
+.game-wrap {
+  width: 100%;
+  max-width: 900px;
+  padding: 12px;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  font-size: 20px;
+  font-weight: 700;
+  color: #5a3e2b;
+  margin-bottom: 8px;
+  padding: 0 8px;
+}
+
+.game-area {
+  position: relative;
+  width: 100%;
+  height: 560px;
+  background: linear-gradient(#fffdf5, #ffe9c7);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+  border: 3px solid #ffd08a;
+}
+
+
+.usagi {
+  position: absolute;
+  width: 108px;
+  height: 108px;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: left 0.08s linear;
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .2));
+}
+
+
+.food {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .18));
+}
+
+.popup {
+  position: absolute;
+  font-weight: 800;
+  font-size: 22px;
+  pointer-events: none;
+  animation: floatUp .6s ease-out forwards;
+  z-index: 10;
+}
+.popup.good { color: #2e9e44; }
+.popup.bad  { color: #d63a3a; }
+
+@keyframes floatUp {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-40px); }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 247, 230, .92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  z-index: 20;
+  padding: 20px;
+}
+.overlay.hidden { display: none; }
+
+.overlay h1 { font-size: 34px; color: #e07a1f; }
+.overlay p  { font-size: 18px; color: #5a3e2b; line-height: 1.5; }
+
+.btn {
+  background: #ff9f1c;
+  color: #fff;
+  border: none;
+  padding: 14px 34px;
+  font-size: 20px;
+  font-weight: 700;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform .1s, background .2s;
+  box-shadow: 0 4px 0 #c97a10;
+}
+.btn:hover  { background: #ffb347; }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #c97a10; }

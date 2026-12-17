@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usagi Food Catch</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-wrap">
+    <header class="hud">
+      <div class="hud-item">🍽️ Счёт: <span id="score">0</span></div>
+      <div class="hud-item">🥦 Овощи: <span id="veggies">0</span> / 3</div>
+    </header>
+
+    <div id="gameArea" class="game-area">
+      <img id="usagi" class="usagi" src="images/usagi.png" alt="Usagi" />
+
+      <div id="overlay" class="overlay">
+        <h1>Поймай еду для Усаги!</h1>
+        <p>
+          Ловите еду: пиццу, пудинг, спагетти, ролл, печенье.<br />
+          Избегайте овощей: помидор, огурец, лук, салат. <br />
+
+          Управление: стрелками / A-D / мышью / тачпад
+        </p>
+        <button id="startBtn" class="btn">Начать игру</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
